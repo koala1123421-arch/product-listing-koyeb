@@ -1,0 +1,20 @@
+name: product-listing
+services:
+  - name: web
+    type: web
+    git:
+      branch: main
+    build:
+      buildpack:
+        build_command: mvn clean package -DskipTests
+        run_command: java -jar target/*.jar --server.port=8080
+    instance_type: free
+    regions:
+      - was                  # Washington DC — closest to India with free tier
+    ports:
+      - port: 8080
+        protocol: http
+    health_checks:
+      - path: /
+        port: 8080
+        protocol: http
